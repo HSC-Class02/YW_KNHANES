@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KNHANES | 노인 근력운동 실천율 대시보드</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172a46;--blue:#4d78c8;--teal:#4caaa5;--coral:#df8b65;--bg:#f3f6fa;--ink:#1e2c40;--muted:#7b8798;--line:#e6ebf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif}
+header{background:var(--navy);color:white;padding:28px max(22px,calc((100vw - 1180px)/2)) 30px}
+.kicker{font-size:10px;letter-spacing:.16em;color:#a9c1e6;font-weight:700}.title{font-size:25px;font-weight:800;letter-spacing:-.05em;margin:9px 0 7px}.sub{font-size:11px;color:#c2ccda}
+.wrap{max-width:1180px;margin:22px auto;padding:0 20px 40px}.note{background:#eaf0f8;border:1px solid #dce6f2;color:#4b5f7a;border-radius:11px;padding:12px 15px;font-size:11px;line-height:1.75;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 5px 20px #19325009;min-width:0}.label{font-size:10px;color:var(--muted)}.num{font-size:29px;font-weight:800;letter-spacing:-.06em;margin:9px 0 3px}.num small{font-size:13px;color:#7f8ba0;margin-left:3px}.detail{font-size:9px;color:#99a3b1}
+.main{display:grid;grid-template-columns:1.4fr .9fr;gap:14px;margin-bottom:14px}.heading{font-size:13px;font-weight:700}.caption{font-size:9px;color:#929dad;margin-top:5px}.chart{height:300px;margin-top:12px}.chart.short{height:235px}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#69788d}.dot{display:inline-block;width:8px;height:8px;border-radius:20px;margin-right:5px}
+.stat{margin-top:14px;background:#f7f9fc;border-radius:10px;padding:12px}.stat b{font-size:23px;color:var(--navy)}.stat span{font-size:10px;color:#78869a;line-height:1.5;margin-left:7px}
+.tablecard{margin-top:14px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap;margin-top:12px}th{text-align:right;background:#f6f8fb;padding:10px;color:#7e8999;font-weight:600}td{text-align:right;padding:10px;border-bottom:1px solid #edf0f4;color:#59677c}th:first-child,td:first-child{text-align:left}td strong{color:var(--navy)}
+.sources{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.sources a{display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:#355986;text-decoration:none;font-size:10px;background:#fbfcfe}.sources a:hover{background:#eef4fc}
+.foot{font-size:9px;color:#8e9aaa;line-height:1.8;margin:13px 2px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.chart{height:260px}}
+@media(max-width:460px){.wrap{padding:0 12px 30px}.title{font-size:20px}.cards{gap:8px}.card{padding:13px}.num{font-size:25px}}
+</style></head>
+<body>
+<header><div class="kicker">KOREA NATIONAL HEALTH AND NUTRITION EXAMINATION SURVEY</div><div class="title">노인 근력운동 실천율 대시보드</div><div class="sub">국민건강영양조사 기반 · 65세 이상 · 최근 1주일 근력운동 2일 이상 실천율</div></header>
+<main class="wrap">
+<div class="note"><b>지표 정의</b> 최근 1주일 동안 팔굽혀펴기, 윗몸일으키기, 아령, 역기, 철봉 등의 근력운동을 2일 이상 실천한 사람의 분율입니다. 전체·남성·여성 값을 연도별로 비교하며, 아래 값은 모두 65세 이상 기준입니다.</div>
+<section class="cards">
+<div class="card"><div class="label">2024년 전체 실천율</div><div class="num">24.6<small>%</small></div><div class="detail">65세 이상 전체</div></div>
+<div class="card"><div class="label">2024년 남성</div><div class="num">35.6<small>%</small></div><div class="detail">65세 이상 남성</div></div>
+<div class="card"><div class="label">2024년 여성</div><div class="num">15.8<small>%</small></div><div class="detail">65세 이상 여성</div></div>
+<div class="card"><div class="label">성별 차이</div><div class="num">19.8<small>%p</small></div><div class="detail">남성 − 여성</div></div>
+</section>
+<section class="main">
+<article class="card"><div class="heading">연도별 근력운동 실천율 추이</div><div class="caption">2015–2024년 · 전체 / 남성 / 여성 · 단위 %</div><div class="legend"><span><i class="dot" style="background:#4d78c8"></i>전체</span><span><i class="dot" style="background:#df8b65"></i>남성</span><span><i class="dot" style="background:#4caaa5"></i>여성</span></div><div class="chart"><canvas id="trend"></canvas></div></article>
+<article class="card"><div class="heading">2024년 성별 비교</div><div class="caption">65세 이상 근력운동 실천율 · 단위 %</div><div class="chart short"><canvas id="gender"></canvas></div><div class="stat"><b>2.3배</b><span>남성 실천율은 여성보다 약 2.3배 높게 나타남</span></div></article>
+</section>
+<article class="card tablecard"><div class="heading">연도별 원자료 수치</div><div class="caption">공표된 실천율(%) · 반올림 표시</div><div class="scroll"><table><thead><tr><th>연도</th><th>전체</th><th>남성</th><th>여성</th><th>성별 차이</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<article class="card tablecard"><div class="heading">2023년 노인 신체활동 지표 비교</div><div class="caption">65세 이상 · 활동유형별 실천율(%)</div><div class="chart short"><canvas id="activities"></canvas></div><div class="caption">걷기 45.8% · 유산소 신체활동 33.0% · 근력운동 24.8%</div></article>
+<article class="card tablecard"><div class="heading">데이터 출처</div><div class="sources">
+<a href="https://knhanes.kdca.go.kr/knhanes/archive/wsiNationHelthStatsPlus.do" target="_blank" rel="noopener">질병관리청 국민건강영양조사 통계플러스 ↗</a>
+<a href="https://www.seoulhp.com/seoul/cmmn/file/fileDown.do?atchFileId=2c9a41397e1b4e2a8f0de0d9e9d59cab&fileSn=1&menuNo=100136" target="_blank" rel="noopener">노인 근력운동 실천율(2015–2024) 표 ↗</a>
+<a href="https://kostat.go.kr/boardDownload.es?bid=10820&list_no=438832&seq=1" target="_blank" rel="noopener">2025 고령자 통계(2023년 활동 비교) ↗</a>
+</div></article>
+<div class="foot">해석 유의사항: 근력운동 실천율은 운동 빈도에 관한 지표이며 악력, 근육량, 근감소증 또는 실제 신체기능을 직접 측정한 값이 아닙니다. 연령집단과 지표 정의가 다른 수치를 같은 시계열로 연결하지 않았습니다. 보고서·과제에 수치를 인용할 때는 원 출처의 표와 주석을 함께 확인하세요.</div>
+</main>
+<script>
+const years=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024];
+const overall=[17.7,15.2,17.5,18.3,18.3,22.5,21.0,22.5,24.8,24.6];
+const male=[30.7,24.7,28.8,30.3,30.5,35.0,30.0,33.4,37.6,35.6];
+const female=[8.3,8.4,9.0,9.5,8.7,12.5,13.8,14.0,14.7,15.8];
+Chart.defaults.font.family="'Noto Sans KR',sans-serif";Chart.defaults.color="#8190a3";
+const grid="rgba(130,145,165,.14)";
+const line=(label,data,color)=>({label,data,borderColor:color,backgroundColor:color,borderWidth:2.5,tension:.3,pointRadius:3,pointHoverRadius:5});
+new Chart(document.getElementById("trend"),{type:"line",data:{labels:years,datasets:[line("전체",overall,"#4d78c8"),line("남성",male,"#df8b65"),line("여성",female,"#4caaa5")]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+": "+c.parsed.y.toFixed(1)+"%"}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,max:40,ticks:{callback:v=>v+"%"},grid:{color:grid}}}}});
+new Chart(document.getElementById("gender"),{type:"bar",data:{labels:["남성","여성"],datasets:[{data:[35.6,15.8],backgroundColor:["#df8b65","#4caaa5"],borderRadius:7,barThickness:35}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+"%"}}},scales:{x:{beginAtZero:true,max:40,ticks:{callback:v=>v+"%"},grid:{color:grid}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById("activities"),{type:"bar",data:{labels:["걷기","유산소 신체활동","근력운동"],datasets:[{data:[45.8,33.0,24.8],backgroundColor:["#4d78c8","#4caaa5","#df8b65"],borderRadius:6,barThickness:28}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+"%"}}},scales:{x:{beginAtZero:true,max:60,ticks:{callback:v=>v+"%"},grid:{color:grid}},y:{grid:{display:false}}}}});
+const tbody=document.getElementById("rows");years.forEach((year,i)=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+year+"</td><td><b>"+overall[i].toFixed(1)+"</b></td><td>"+male[i].toFixed(1)+"</td><td>"+female[i].toFixed(1)+"</td><td>"+(male[i]-female[i]).toFixed(1)+"%p</td>";tbody.appendChild(tr);});
+</script></body></html>
